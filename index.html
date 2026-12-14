@@ -545,6 +545,124 @@
             transition: transform 0.2s ease;
         }
 
+        /* Blindaje CSS: evita que reglas globales o visores tiñan de negro las formas de Nagant */
+        .nagant-svg g,
+        .nagant-svg path,
+        .nagant-svg circle,
+        .nagant-svg ellipse,
+        .nagant-svg rect,
+        .nagant-svg polygon {
+            color: inherit;
+        }
+
+        .nagant-svg .no-fill {
+            fill: none !important;
+        }
+
+        .nagant-svg .hair-main {
+            fill: #4338ca;
+            stroke: #241b5c;
+        }
+
+        .nagant-svg .hair-highlight-pink {
+            fill: none;
+            stroke: #ec4899;
+        }
+
+        .nagant-svg .hair-highlight-rose {
+            fill: none;
+            stroke: #f472b6;
+        }
+
+        .nagant-svg .skin-main {
+            fill: #f9d5bf;
+            stroke: #2e1065;
+        }
+
+        .nagant-svg .eye-white {
+            fill: #fdf4ff;
+            stroke: #3b0764;
+        }
+
+        .nagant-svg .eye-iris {
+            fill: #7e22ce;
+        }
+
+        .nagant-svg .eye-pupil {
+            fill: #2e1065;
+        }
+
+        .nagant-svg .eye-shine {
+            fill: #ffffff;
+        }
+
+        .nagant-svg .blush-cheek {
+            fill: #f472b6;
+        }
+
+        .nagant-svg .young-shirt {
+            fill: #f8fafc;
+            stroke: #1e293b;
+        }
+
+        .nagant-svg .young-skirt {
+            fill: #1e3a8a;
+            stroke: #0f172a;
+        }
+
+        .nagant-svg .young-shoe {
+            fill: #1e293b;
+            stroke: #0f172a;
+        }
+
+        .nagant-svg .young-bow-ribbon {
+            fill: #15803d;
+            stroke: #14532d;
+        }
+
+        .nagant-svg .young-bow-loop {
+            fill: #22c55e;
+            stroke: #14532d;
+        }
+
+        .nagant-svg .young-bow-knot {
+            fill: #16a34a;
+            stroke: #14532d;
+        }
+
+        .nagant-svg .adult-dress {
+            fill: #5b21b6;
+            stroke: #2e1065;
+        }
+
+        .nagant-svg .adult-belt {
+            fill: #dc2626;
+            stroke: #450a0a;
+        }
+
+        .nagant-svg .adult-buckle {
+            fill: #fbbf24;
+            stroke: #78350f;
+        }
+
+        .nagant-svg .adult-pouch {
+            fill: #78350f;
+            stroke: #291206;
+        }
+
+        .nagant-svg .adult-leg-dark {
+            fill: #2e1065;
+        }
+
+        .nagant-svg .adult-sock {
+            fill: #f8fafc;
+            stroke: #1e1b4b;
+        }
+
+        .nagant-svg .adult-boot {
+            fill: #18181b;
+        }
+
         .anim-react-happy {
             animation: nagantReactHappy 0.55s ease-out 1;
         }
@@ -2224,138 +2342,163 @@
 
             const stageKey = normalizeStageKey(stage);
             const animClass = !isSleeping && reactAnim ? reactAnim : "";
+            const gradPrefix = stageKey === "young" ? "youngNagant" : "adultNagant";
+            const hairGradId = `${gradPrefix}HairGrad`;
+            const backHairGradId = `${gradPrefix}BackHairGrad`;
+            const skinGradId = `${gradPrefix}SkinGrad`;
+            const outfitGradId = `${gradPrefix}OutfitGrad`;
+            const skirtGradId = `${gradPrefix}SkirtGrad`;
 
             let eyesMarkup = "";
             if (isSleeping) {
                 eyesMarkup = `
-                    <path d="M49 58 Q55 62 61 58" fill="none" stroke="#3b185f" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M77 58 Q83 62 89 58" fill="none" stroke="#3b185f" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="no-fill" d="M49 58 Q55 62 61 58" fill="none" stroke="#3b185f" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="no-fill" d="M77 58 Q83 62 89 58" fill="none" stroke="#3b185f" stroke-width="2.5" stroke-linecap="round"/>
                 `;
             } else if (mood === "happy" || mood === "blush") {
                 eyesMarkup = `
-                    <path d="M48 58 Q55 51 62 58" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
-                    <path d="M76 58 Q83 51 90 58" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
+                    <path class="no-fill" d="M48 58 Q55 51 62 58" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
+                    <path class="no-fill" d="M76 58 Q83 51 90 58" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
                 `;
             } else {
                 eyesMarkup = `
-                    <ellipse cx="55" cy="57" rx="6.2" ry="5.6" fill="#fdf4ff" stroke="#3b0764" stroke-width="1.7"/>
-                    <circle cx="55" cy="57.2" r="3.8" fill="#7e22ce"/>
-                    <circle cx="55" cy="57.2" r="1.7" fill="#2e1065"/>
-                    <circle cx="53.4" cy="55.4" r="1.4" fill="#ffffff"/>
-                    <path d="M48.5 54.5 L46.5 53.5 M61 54.5 L63 53.5 M50 62 L48.5 63.5" stroke="#3b0764" stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse class="eye-white" cx="55" cy="57" rx="6.2" ry="5.6" fill="#fdf4ff" stroke="#3b0764" stroke-width="1.7"/>
+                    <circle class="eye-iris" cx="55" cy="57.2" r="3.8" fill="#7e22ce"/>
+                    <circle class="eye-pupil" cx="55" cy="57.2" r="1.7" fill="#2e1065"/>
+                    <circle class="eye-shine" cx="53.4" cy="55.4" r="1.4" fill="#ffffff"/>
+                    <path class="no-fill" d="M48.5 54.5 L46.5 53.5 M61 54.5 L63 53.5 M50 62 L48.5 63.5" fill="none" stroke="#3b0764" stroke-width="1.4" stroke-linecap="round"/>
 
-                    <ellipse cx="83" cy="57" rx="6.2" ry="5.6" fill="#fdf4ff" stroke="#3b0764" stroke-width="1.7"/>
-                    <circle cx="83" cy="57.2" r="3.8" fill="#7e22ce"/>
-                    <circle cx="83" cy="57.2" r="1.7" fill="#2e1065"/>
-                    <circle cx="81.4" cy="55.4" r="1.4" fill="#ffffff"/>
-                    <path d="M76.5 54.5 L74.5 53.5 M89 54.5 L91 53.5 M88 62 L89.5 63.5" stroke="#3b0764" stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse class="eye-white" cx="83" cy="57" rx="6.2" ry="5.6" fill="#fdf4ff" stroke="#3b0764" stroke-width="1.7"/>
+                    <circle class="eye-iris" cx="83" cy="57.2" r="3.8" fill="#7e22ce"/>
+                    <circle class="eye-pupil" cx="83" cy="57.2" r="1.7" fill="#2e1065"/>
+                    <circle class="eye-shine" cx="81.4" cy="55.4" r="1.4" fill="#ffffff"/>
+                    <path class="no-fill" d="M76.5 54.5 L74.5 53.5 M89 54.5 L91 53.5 M88 62 L89.5 63.5" fill="none" stroke="#3b0764" stroke-width="1.4" stroke-linecap="round"/>
                 `;
             }
 
             let browsAndMouth = "";
             if (mood === "happy" || mood === "blush") {
                 browsAndMouth = `
-                    <path d="M48 48 Q55 45 61 48" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M77 48 Q83 45 90 48" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M64 66.5 Q69 71 74 66.5" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round"/>
+                    <path class="no-fill" d="M48 48 Q55 45 61 48" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
+                    <path class="no-fill" d="M77 48 Q83 45 90 48" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
+                    <path class="no-fill" d="M64 66.5 Q69 71 74 66.5" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round"/>
                 `;
             } else if (mood === "sad" || mood === "sick") {
                 browsAndMouth = `
-                    <path d="M48 49 L61 46.5" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M90 49 L77 46.5" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M65 69 Q69 65.5 73 69" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+                    <path class="no-fill" d="M48 49 L61 46.5" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
+                    <path class="no-fill" d="M90 49 L77 46.5" fill="none" stroke="#3730a3" stroke-width="2.3" stroke-linecap="round"/>
+                    <path class="no-fill" d="M65 69 Q69 65.5 73 69" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
                 `;
             } else {
                 browsAndMouth = `
-                    <path d="M48 47.5 L61 50.5" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M90 47.5 L77 50.5" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M65.5 67.5 Q69 69.5 72.5 67.5" fill="none" stroke="#be185d" stroke-width="2.1" stroke-linecap="round"/>
+                    <path class="no-fill" d="M48 47.5 L61 50.5" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="no-fill" d="M90 47.5 L77 50.5" fill="none" stroke="#3730a3" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="no-fill" d="M65.5 67.5 Q69 69.5 72.5 67.5" fill="none" stroke="#be185d" stroke-width="2.1" stroke-linecap="round"/>
                 `;
             }
 
             const blushOpacity = Math.min(0.88, 0.25 + blushLevel * 0.14 + (mood === "blush" || mood === "happy" ? 0.35 : 0));
 
             const sharedFrontBangs = `
-                <path d="M38 52 C37 32, 51 22, 69 22 C87 22, 101 32, 100 52 L95 45 L88 53 L81 42 L74 50 L69 37 L64 50 L57 42 L50 53 L43 45 Z"
-                      fill="url(#nagantHairBase)" stroke="#241b5c" stroke-width="1.9" stroke-linejoin="round"/>
-                <path d="M54 25 L51 45" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M84 25 L87 45" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round"/>
-                <path d="M69 23 L69 38" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="nagant-front-bangs">
+                    <path class="hair-main" d="M38 52 C37 32, 51 22, 69 22 C87 22, 101 32, 100 52 L95 45 L88 53 L81 42 L74 50 L69 37 L64 50 L57 42 L50 53 L43 45 Z"
+                          fill="url(#${hairGradId})" stroke="#241b5c" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path class="hair-highlight-pink no-fill" d="M54 25 L51 45" fill="none" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round"/>
+                    <path class="hair-highlight-pink no-fill" d="M84 25 L87 45" fill="none" stroke="#ec4899" stroke-width="3.2" stroke-linecap="round"/>
+                    <path class="hair-highlight-rose no-fill" d="M69 23 L69 38" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
             `;
 
             if (stageKey === "young") {
                 return `
                     <svg class="nagant-svg ${animClass}" viewBox="0 0 138 158" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="nagantHairBase" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="${hairGradId}" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#3730a3"/>
                                 <stop offset="58%" stop-color="#4338ca"/>
                                 <stop offset="100%" stop-color="#5b21b6"/>
                             </linearGradient>
-                            <linearGradient id="youngSingleBackHair" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="${backHairGradId}" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#3730a3"/>
                                 <stop offset="55%" stop-color="#4338ca"/>
                                 <stop offset="100%" stop-color="#6d28d9"/>
                             </linearGradient>
-                            <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="${skinGradId}" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#ffe7d6"/>
                                 <stop offset="100%" stop-color="#f6c8b0"/>
                             </linearGradient>
-                            <linearGradient id="youngSkirtGrad" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="${skirtGradId}" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#1e3a8a"/>
                                 <stop offset="100%" stop-color="#172554"/>
                             </linearGradient>
                         </defs>
 
-                        <g transform="translate(69, 86) scale(0.84) translate(-69, -78)">
+                        <g class="young-nagant-root" transform="translate(69, 86) scale(0.84) translate(-69, -78)">
                             <!-- Una sola capa de cabello larga, grande y visible detrás de ella -->
-                            <path d="M44 33 C52 25, 86 25, 94 33 C106 54, 114 94, 112 142 C111 148, 27 148, 26 142 C24 94, 32 54, 44 33 Z"
-                                  fill="url(#youngSingleBackHair)" stroke="#241b5c" stroke-width="2.1" stroke-linejoin="round"/>
-                            <path d="M52 38 C76 62, 92 98, 98 140" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+                            <g class="young-back-hair-layer">
+                                <path class="hair-main" d="M44 33 C52 25, 86 25, 94 33 C106 54, 114 94, 112 142 C111 148, 27 148, 26 142 C24 94, 32 54, 44 33 Z"
+                                      fill="url(#${backHairGradId})" stroke="#241b5c" stroke-width="2.1" stroke-linejoin="round"/>
+                                <path class="hair-highlight-pink no-fill" d="M52 38 C76 62, 92 98, 98 140" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+                            </g>
 
                             <!-- Piernas y zapatos -->
-                            <rect x="57" y="114" width="8" height="22" rx="3" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
-                            <rect x="73" y="114" width="8" height="22" rx="3" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
-                            <rect x="55" y="134" width="11" height="7" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
-                            <rect x="72" y="134" width="11" height="7" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
+                            <g class="young-legs-layer">
+                                <rect class="skin-main" x="57" y="114" width="8" height="22" rx="3" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                                <rect class="skin-main" x="73" y="114" width="8" height="22" rx="3" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                                <rect class="young-shoe" x="55" y="134" width="11" height="7" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
+                                <rect class="young-shoe" x="72" y="134" width="11" height="7" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
+                            </g>
 
                             <!-- Falda azul oscuro -->
-                            <path d="M54 99 H84 L89 117 Q69 120 49 117 Z" fill="url(#youngSkirtGrad)" stroke="#0f172a" stroke-width="1.8"/>
-                            <line x1="63" y1="100" x2="61" y2="117" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
-                            <line x1="69" y1="100" x2="69" y2="117" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
-                            <line x1="75" y1="100" x2="77" y2="117" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
+                            <g class="young-skirt-layer">
+                                <path class="young-skirt" d="M54 99 H84 L89 117 Q69 120 49 117 Z" fill="url(#${skirtGradId})" stroke="#0f172a" stroke-width="1.8"/>
+                                <line class="no-fill" x1="63" y1="100" x2="61" y2="117" fill="none" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
+                                <line class="no-fill" x1="69" y1="100" x2="69" y2="117" fill="none" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
+                                <line class="no-fill" x1="75" y1="100" x2="77" y2="117" fill="none" stroke="#60a5fa" stroke-width="1.1" opacity="0.5"/>
+                            </g>
 
                             <!-- Camisa blanca -->
-                            <path d="M54 81 H84 L86 100 H52 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+                            <g class="young-shirt-layer">
+                                <path class="young-shirt" d="M54 81 H84 L86 100 H52 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+                            </g>
 
                             <!-- Moño verde en el cuello -->
-                            <path d="M67 87 L65 97 L68 95 L69 98 L70 95 L73 97 L71 87 Z" fill="#15803d" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/>
-                            <path d="M67 86 C62 81, 57 82, 57 86.5 C57 90.5, 62 90.5, 67 87.5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.3" stroke-linejoin="round"/>
-                            <path d="M71 86 C76 81, 81 82, 81 86.5 C81 90.5, 76 90.5, 71 87.5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.3" stroke-linejoin="round"/>
-                            <rect x="66.5" y="84" width="5" height="4.5" rx="1.4" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+                            <g class="young-bow-layer">
+                                <path class="young-bow-ribbon" d="M67 87 L65 97 L68 95 L69 98 L70 95 L73 97 L71 87 Z" fill="#15803d" stroke="#14532d" stroke-width="1.2" stroke-linejoin="round"/>
+                                <path class="young-bow-loop" d="M67 86 C62 81, 57 82, 57 86.5 C57 90.5, 62 90.5, 67 87.5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.3" stroke-linejoin="round"/>
+                                <path class="young-bow-loop" d="M71 86 C76 81, 81 82, 81 86.5 C81 90.5, 76 90.5, 71 87.5 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.3" stroke-linejoin="round"/>
+                                <rect class="young-bow-knot" x="66.5" y="84" width="5" height="4.5" rx="1.4" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+                            </g>
 
                             <!-- Brazos y manos -->
-                            <path d="M54 83 L42 98 L46 102 L57 88 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-                            <circle cx="43" cy="102" r="3.6" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
-                            <path d="M84 83 L96 98 L92 102 L81 88 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
-                            <circle cx="95" cy="102" r="3.6" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
+                            <g class="young-arms-layer">
+                                <path class="young-shirt" d="M54 83 L42 98 L46 102 L57 88 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+                                <circle class="skin-main" cx="43" cy="102" r="3.6" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                                <path class="young-shirt" d="M84 83 L96 98 L92 102 L81 88 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+                                <circle class="skin-main" cx="95" cy="102" r="3.6" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                            </g>
 
                             <!-- Rostro -->
-                            <path d="M38 52 C38 31, 51 23, 69 23 C87 23, 100 31, 100 52 C100 69, 88 80, 69 80 C50 80, 38 69, 38 52 Z"
-                                  fill="url(#skinTone)" stroke="#2e1065" stroke-width="2"/>
+                            <g class="young-face-layer">
+                                <path class="skin-main" d="M38 52 C38 31, 51 23, 69 23 C87 23, 100 31, 100 52 C100 69, 88 80, 69 80 C50 80, 38 69, 38 52 Z"
+                                      fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="2"/>
 
-                            <ellipse cx="47" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
-                            <ellipse cx="91" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
+                                <ellipse class="blush-cheek" cx="47" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
+                                <ellipse class="blush-cheek" cx="91" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
 
-                            ${eyesMarkup}
-                            ${browsAndMouth}
+                                ${eyesMarkup}
+                                ${browsAndMouth}
+                            </g>
+
                             ${sharedFrontBangs}
 
                             <!-- Mechones laterales algo más gruesos y pegados arriba frente a las orejas -->
-                            <path d="M41 37 C38.5 49, 39.5 62, 41.5 73 C43 75, 45.5 73.5, 45.2 70.5 C44 60, 44 48, 45 38 Z"
-                                  fill="url(#nagantHairBase)" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
-                            <path d="M97 37 C99.5 49, 98.5 62, 96.5 73 C95 75, 92.5 73.5, 92.8 70.5 C94 60, 94 48, 93 38 Z"
-                                  fill="url(#nagantHairBase)" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                            <g class="young-side-locks">
+                                <path class="hair-main" d="M41 37 C38.5 49, 39.5 62, 41.5 73 C43 75, 45.5 73.5, 45.2 70.5 C44 60, 44 48, 45 38 Z"
+                                      fill="url(#${hairGradId})" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path class="hair-main" d="M97 37 C99.5 49, 98.5 62, 96.5 73 C95 75, 92.5 73.5, 92.8 70.5 C94 60, 94 48, 93 38 Z"
+                                      fill="url(#${hairGradId})" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                            </g>
                         </g>
                     </svg>
                 `;
@@ -2364,69 +2507,88 @@
             return `
                 <svg class="nagant-svg ${animClass}" viewBox="0 0 138 158" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="nagantHairBase" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="${hairGradId}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#3730a3"/>
                             <stop offset="58%" stop-color="#4338ca"/>
                             <stop offset="100%" stop-color="#5b21b6"/>
                         </linearGradient>
-                        <linearGradient id="adultBackHairCrown" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="${backHairGradId}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#3730a3"/>
                             <stop offset="60%" stop-color="#4338ca"/>
                             <stop offset="100%" stop-color="#5b21b6"/>
                         </linearGradient>
-                        <linearGradient id="nagantDress" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="${outfitGradId}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#6b21a8"/>
                             <stop offset="100%" stop-color="#4c1d95"/>
                         </linearGradient>
-                        <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="${skinGradId}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#ffe7d6"/>
                             <stop offset="100%" stop-color="#f6c8b0"/>
                         </linearGradient>
                     </defs>
 
-                    <!-- Copa / volumen trasero hasta los hombros un poco más corto -->
-                    <path d="M44 32 C54 23, 84 23, 94 32 C102 49, 103 71, 99 88 C95 92, 43 92, 39 88 C35 71, 36 49, 44 32 Z"
-                          fill="url(#adultBackHairCrown)" stroke="#241b5c" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M50 38 C71 53, 84 69, 90 86" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                    <g class="adult-nagant-root">
+                        <!-- Copa / volumen trasero hasta los hombros un poco más corto -->
+                        <g class="adult-back-hair-layer">
+                            <path class="hair-main" d="M44 32 C54 23, 84 23, 94 32 C102 49, 103 71, 99 88 C95 92, 43 92, 39 88 C35 71, 36 49, 44 32 Z"
+                                  fill="url(#${backHairGradId})" stroke="#241b5c" stroke-width="2" stroke-linejoin="round"/>
+                            <path class="hair-highlight-pink no-fill" d="M50 38 C71 53, 84 69, 90 86" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                        </g>
 
-                    <rect x="55" y="114" width="10" height="20" rx="3" fill="#2e1065"/>
-                    <path d="M54 128 H66 L67 142 H54 Z" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.6"/>
-                    <path d="M54 137 H67 V142 H54 Z" fill="#18181b"/>
-                    <rect x="73" y="114" width="10" height="20" rx="3" fill="#2e1065"/>
-                    <path d="M72 128 H84 L85 142 H72 Z" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.6"/>
-                    <path d="M72 137 H85 V142 H72 Z" fill="#18181b"/>
+                        <!-- Piernas y calzado -->
+                        <g class="adult-legs-layer">
+                            <rect class="adult-leg-dark" x="55" y="114" width="10" height="20" rx="3" fill="#2e1065"/>
+                            <path class="adult-sock" d="M54 128 H66 L67 142 H54 Z" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.6"/>
+                            <path class="adult-boot" d="M54 137 H67 V142 H54 Z" fill="#18181b"/>
+                            <rect class="adult-leg-dark" x="73" y="114" width="10" height="20" rx="3" fill="#2e1065"/>
+                            <path class="adult-sock" d="M72 128 H84 L85 142 H72 Z" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.6"/>
+                            <path class="adult-boot" d="M72 137 H85 V142 H72 Z" fill="#18181b"/>
+                        </g>
 
-                    <path d="M50 84 L38 101 L43 105 L55 89 Z" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.5"/>
-                    <circle cx="39" cy="104.5" r="3.8" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
-                    <path d="M88 84 L100 98 L95 102 L83 89 Z" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.5"/>
-                    <circle cx="99" cy="101.5" r="3.8" fill="url(#skinTone)" stroke="#2e1065" stroke-width="1.4"/>
+                        <!-- Brazos y manos circulares (sin rifle) -->
+                        <g class="adult-arms-layer">
+                            <path class="skin-main" d="M50 84 L38 101 L43 105 L55 89 Z" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.5"/>
+                            <circle class="skin-main" cx="39" cy="104.5" r="3.8" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                            <path class="skin-main" d="M88 84 L100 98 L95 102 L83 89 Z" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.5"/>
+                            <circle class="skin-main" cx="99" cy="101.5" r="3.8" fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="1.4"/>
+                        </g>
 
-                    <path d="M53 81 H85 L91 115 Q69 121 47 115 Z" fill="url(#nagantDress)" stroke="#2e1065" stroke-width="2"/>
-                    <line x1="52" y1="114" x2="57" y2="115" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="62" y1="115.5" x2="68" y2="116" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="73" y1="116" x2="79" y2="115.5" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="83" y1="115" x2="87" y2="114" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Vestido / traje -->
+                        <g class="adult-outfit-layer">
+                            <path class="adult-dress" d="M53 81 H85 L91 115 Q69 121 47 115 Z" fill="url(#${outfitGradId})" stroke="#2e1065" stroke-width="2"/>
+                            <line class="no-fill" x1="52" y1="114" x2="57" y2="115" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                            <line class="no-fill" x1="62" y1="115.5" x2="68" y2="116" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                            <line class="no-fill" x1="73" y1="116" x2="79" y2="115.5" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                            <line class="no-fill" x1="83" y1="115" x2="87" y2="114" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
 
-                    <rect x="51" y="96" width="36" height="6" rx="2" fill="#dc2626" stroke="#450a0a" stroke-width="1.3"/>
-                    <rect x="64" y="94.5" width="10" height="9" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.4"/>
-                    <rect x="44" y="94" width="7" height="10" rx="2" fill="#78350f" stroke="#291206" stroke-width="1.3"/>
-                    <rect x="87" y="94" width="7" height="10" rx="2" fill="#78350f" stroke="#291206" stroke-width="1.3"/>
+                            <rect class="adult-belt" x="51" y="96" width="36" height="6" rx="2" fill="#dc2626" stroke="#450a0a" stroke-width="1.3"/>
+                            <rect class="adult-buckle" x="64" y="94.5" width="10" height="9" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.4"/>
+                            <rect class="adult-pouch" x="44" y="94" width="7" height="10" rx="2" fill="#78350f" stroke="#291206" stroke-width="1.3"/>
+                            <rect class="adult-pouch" x="87" y="94" width="7" height="10" rx="2" fill="#78350f" stroke="#291206" stroke-width="1.3"/>
+                        </g>
 
-                    <path d="M38 52 C38 31, 51 23, 69 23 C87 23, 100 31, 100 52 C100 69, 88 80, 69 80 C50 80, 38 69, 38 52 Z"
-                          fill="url(#skinTone)" stroke="#2e1065" stroke-width="2"/>
+                        <!-- Rostro -->
+                        <g class="adult-face-layer">
+                            <path class="skin-main" d="M38 52 C38 31, 51 23, 69 23 C87 23, 100 31, 100 52 C100 69, 88 80, 69 80 C50 80, 38 69, 38 52 Z"
+                                  fill="url(#${skinGradId})" stroke="#2e1065" stroke-width="2"/>
 
-                    <ellipse cx="47" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
-                    <ellipse cx="91" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
+                            <ellipse class="blush-cheek" cx="47" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
+                            <ellipse class="blush-cheek" cx="91" cy="63" rx="5.5" ry="2.8" fill="#f472b6" opacity="${blushOpacity}" />
 
-                    ${eyesMarkup}
-                    ${browsAndMouth}
-                    ${sharedFrontBangs}
+                            ${eyesMarkup}
+                            ${browsAndMouth}
+                        </g>
 
-                    <!-- Mechones frontales ligeramente agrandados y un poco más cortos -->
-                    <path d="M39.5 44 C36 56, 36.8 67, 39.5 74 C41.4 76, 43.8 74.2, 43.3 70.5 C42.3 62, 42.6 52, 43.5 45 Z"
-                          fill="url(#nagantHairBase)" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
-                    <path d="M98.5 44 C102 56, 101.2 67, 98.5 74 C96.6 76, 94.2 74.2, 94.7 70.5 C95.7 62, 95.4 52, 94.5 45 Z"
-                          fill="url(#nagantHairBase)" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                        ${sharedFrontBangs}
+
+                        <!-- Mechones frontales ligeramente agrandados y un poco más cortos -->
+                        <g class="adult-front-locks">
+                            <path class="hair-main" d="M39.5 44 C36 56, 36.8 67, 39.5 74 C41.4 76, 43.8 74.2, 43.3 70.5 C42.3 62, 42.6 52, 43.5 45 Z"
+                                  fill="url(#${hairGradId})" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path class="hair-main" d="M98.5 44 C102 56, 101.2 67, 98.5 74 C96.6 76, 94.2 74.2, 94.7 70.5 C95.7 62, 95.4 52, 94.5 45 Z"
+                                  fill="url(#${hairGradId})" stroke="#241b5c" stroke-width="1.8" stroke-linejoin="round"/>
+                        </g>
+                    </g>
                 </svg>
             `;
         }
